@@ -1,25 +1,22 @@
 class Solution:
-    def generateParenthesis(self, n: int) -> List[str]:
-                # only add open paranthesis if open < n
-        # only add a closing if closed < n
-        # valid if open == closed == n
-        stack = []
+    def generateParenthesis(self, n: int) -> list[str]:
+        _open, _close = 0, 0
         res = []
-
-        def backtrack(openN, closedN):
-            if openN == closedN == n:
+        stack = []
+        def dfs(_open, _close):
+            if _open == _close and _open == n:
                 res.append("".join(stack))
                 return
-            
-            if openN < n:
+
+            if _open < n:
                 stack.append("(")
-                backtrack(openN + 1, closedN)
+                dfs(_open + 1, _close)
                 stack.pop()
 
-            if closedN < openN:
+            if _close < _open:
                 stack.append(")")
-                backtrack(openN, closedN + 1)
+                dfs(_open, _close + 1)
                 stack.pop()
-
-        backtrack(0, 0)
+                
+        dfs(0, 0)
         return res
